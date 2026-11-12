@@ -153,6 +153,7 @@ parsenfsfh.c	- Network File System file parser routines
 ppp.h		- Point to Point Protocol definitions
 print.c		- Top-level routines for protocol printing
 print-*.c	- The netdissect printers
+releasetar.txt	- the expected listing of a release tarball
 rpc_auth.h	- definitions for ONC RPC authentication
 rpc_msg.h	- definitions for ONC RPC messages
 send-ack.awk	- unidirectional tcp send/ack awk script

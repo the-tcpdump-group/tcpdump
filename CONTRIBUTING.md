@@ -108,9 +108,14 @@ and ask!
     (none, `-v`, `-vv`, `-vvv`, etc.) depending on the code.
 
 11) Test using `make check` (current build options) and `./build_matrix.sh`
-    (a multitude of build options, build systems and compilers). If you can,
-    test on more than one operating system. Don't send a pull request until
-    all tests pass.
+    (a multitude of build options, build systems and compilers).  If you can,
+    test on more than one operating system.  Don't send a pull request until
+    all tests pass.  Also run `make whitespacecheck`, `make shellcheck` (if you
+    have ShellCheck installed) and `make releasecheck`.  The latter includes a
+    check that the expected and the actual listing of the release tarball are
+    identical.  Thus a commit that adds, deletes, moves or renames files in the
+    git repository may require updating `releasetar.txt` and/or `Makefile.in`
+    (see the definitions of variables `RELEASE_FILES` expands to).
 
 12) Try to rebase your commits to keep the history simple.
     ```
