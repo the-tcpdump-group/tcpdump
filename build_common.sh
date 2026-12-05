@@ -486,7 +486,7 @@ make_releasetar() {
     fi
     tar tf "$MRT_TAG".tar |
         sed -e "s#^$MRT_TAG##" -e 's#^/##' -e 's#/$##' -e '/^$/d' |
-        sort -d -f |
+        LC_COLLATE=C sort |
         diff "$DIFF_FLAG" "$MRT_SOURCE_DIR/$MRT_EXPECTED" -
     gzip -9 "$MRT_TAG".tar
 }
