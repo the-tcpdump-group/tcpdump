@@ -2191,10 +2191,21 @@ isis_print_ext_is_reach(netdissect_options *ndo,
                     /* RFC 8667 section 2.2.2 */
                     /* if V-flag is set to 1 and L-flag is set to 1 ==> 3 octet label */
                     /* if V-flag is set to 0 and L-flag is set to 0 ==> 4 octet index */
+                    /* the SID follows the 6-octet neighbor System-ID, so it must
+                     * fit in what is left of the sub-TLV; otherwise the read
+                     * runs past the sub-TLV into the next one. */
                     if (vflag && lflag) {
+                        if (subtlv_len < SYSTEM_ID_LEN + 3) {
+                            nd_print_invalid(ndo);
+                            break;
+                        }
                         ND_PRINT("%s  Label: %u",
                                   indent, GET_BE_U_3(tptr+SYSTEM_ID_LEN));
                     } else if ((!vflag) && (!lflag)) {
+                        if (subtlv_len < SYSTEM_ID_LEN + 4) {
+                            nd_print_invalid(ndo);
+                            break;
+                        }
                         ND_PRINT("%s  Index: %u",
                                   indent, GET_BE_U_4(tptr+SYSTEM_ID_LEN));
                     } else

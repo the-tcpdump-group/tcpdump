@@ -437,6 +437,8 @@ isis_4-v	ISIS_p2p_adjacency.pcap		isis_4-v.out	-v
 isis_cap_tlv	isis_cap_tlv.pcap		isis_cap_tlv.out	-v
 isis_iid-v      isis_iid_tlv.pcap               isis_iid_tlv.out        -v
 isis_sr-v	isis_sr.pcapng			isis_sr.out	-v
+isis_lanadj_sid_oob	isis_lanadj_sid_oob.pcap	isis_lanadj_sid_oob.out	-v
+isis_lanadj_sid_oob2	isis_lanadj_sid_oob2.pcap	isis_lanadj_sid_oob2.out	-v
 # fuzzed pcap
 # isis-seg-fault-1-v is now conditionally handled by isis-seg-fault-1-v.tests
 isis-seg-fault-2-v isis-seg-fault-2.pcapng isis-seg-fault-2-v.out -v

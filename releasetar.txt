@@ -1120,6 +1120,10 @@ tests/isis_cap_tlv.pcap
 tests/isis_iid_tlv.out
 tests/isis_iid_tlv.pcap
 tests/isis_infloop-v.out
+tests/isis_lanadj_sid_oob.out
+tests/isis_lanadj_sid_oob.pcap
+tests/isis_lanadj_sid_oob2.out
+tests/isis_lanadj_sid_oob2.pcap
 tests/isis_poi.out
 tests/isis_poi.pcap
 tests/isis_poi2.out
