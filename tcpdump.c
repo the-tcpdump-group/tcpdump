@@ -3177,7 +3177,7 @@ cleanup(int signo _U_)
 static void
 child_cleanup(int signo _U_)
 {
-  while (waitpid(-1, NULL, WNOHANG) >= 0);
+  while (waitpid(-1, NULL, WNOHANG) > 0);
 }
 #endif /* HAVE_FORK && HAVE_VFORK */
 
