@@ -1889,6 +1889,8 @@ tests/udp-length-heapoverflow.out
 tests/udp-length-heapoverflow.pcap
 tests/unaligned-nfs-1.out
 tests/unaligned-nfs-1.pcap
+tests/unsupported-link-type-160-X.out
+tests/unsupported-link-type-160-x.out
 tests/unsupported-link-type-160.out
 tests/unsupported-link-type-160.pcap
 tests/unsupported-link-type-dbus.out
