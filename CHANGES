@@ -49,6 +49,8 @@ DayOfTheWeek, Month DD, YYYY / The Tcpdump Group
       Add --skip option to skip some packets before writing or printing.
       Use a common routine to parse numerical arguments and check its value.
       Add "geneve" as an option for -T.
+      Avoid sometimes printing the hex dump twice for unsupported link-layer
+        types (GH issue 1387).
     Source code:
       Drop support for building with versions of libpcap that don't
         support all the libpcap 1.0 APIs.
