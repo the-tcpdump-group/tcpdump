@@ -6,7 +6,7 @@
 # We cannot rely on, for example, "print-x.out" and
 # "print-X.out" being different files - we might be running
 # this on a case-insensitive file system, e.g. a Windows
-# file system or a case-insensitive HFS+ file system on
+# file system or a case-insensitive HFS+ or APFS file system on
 # macOS.
 #
 # Therefore, for "X" and "XX", we have "print-capX.out"
@@ -954,8 +954,15 @@ edns-opts-v     edns-opts.pcap      edns-opts-v.out     -v
 edns-opts-vv    edns-opts.pcap      edns-opts-vv.out    -vv
 
 # unsupported link types
+#
+# We cannot rely on, for example, "unsupported-link-type-160-x.out" and
+# "unsupported-link-type-160-X.out" being different files - we might be
+# running this on a case-insensitive file system, e.g. a Windows
+# file system or a case-insensitive HFS+ or APFS file system on
+# macOS.
+#
 unsupported-link-type-160 unsupported-link-type-160.pcap unsupported-link-type-160.out
-unsupported-link-type-160-X unsupported-link-type-160.pcap unsupported-link-type-160-X.out -X
+unsupported-link-type-160-X unsupported-link-type-160.pcap unsupported-link-type-160-capX.out -X
 unsupported-link-type-160-x unsupported-link-type-160.pcap unsupported-link-type-160-x.out -x
 unsupported-link-type-dbus unsupported-link-type-dbus.pcap unsupported-link-type-dbus.out
 
