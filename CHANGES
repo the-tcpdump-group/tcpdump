@@ -90,6 +90,7 @@ DayOfTheWeek, Month DD, YYYY / The Tcpdump Group
       mkdep: Use mktemp(1) if it is available.
       mkdep: Propagate compiler errors.
       Improve assorted aspects of "make releasetar".
+      CI: remove Visual Studio 2017 builds for Windows.
     Documentation:
       Add a README.qnx.md file.
 
