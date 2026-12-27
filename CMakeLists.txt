@@ -377,7 +377,7 @@ set(PACKAGE_URL "https://www.tcpdump.org/")
 # Project settings
 ######################################
 
-include_directories(
+set(TCPDUMP_LOCAL_INCLUDE_DIRS
     ${CMAKE_CURRENT_BINARY_DIR}
     ${tcpdump_SOURCE_DIR}
 )
@@ -800,7 +800,6 @@ cmake_pop_check_state()
 # First, find it.
 #
 find_package(PCAP REQUIRED)
-include_directories(${PCAP_INCLUDE_DIRS})
 
 cmake_push_check_state()
 
@@ -960,7 +959,6 @@ cmake_pop_check_state()
 #
 # We have libpcap.
 #
-include_directories(SYSTEM ${PCAP_INCLUDE_DIRS})
 set(TCPDUMP_LINK_LIBRARIES ${PCAP_LIBRARIES} ${TCPDUMP_LINK_LIBRARIES})
 
 #
@@ -973,7 +971,7 @@ set(TCPDUMP_LINK_LIBRARIES ${PCAP_LIBRARIES} ${TCPDUMP_LINK_LIBRARIES})
 if(WITH_SMI)
     find_package(SMI)
     if(SMI_FOUND)
-        include_directories(SYSTEM ${SMI_INCLUDE_DIRS})
+        set(TCPDUMP_SMI_INCLUDE_DIRS ${SMI_INCLUDE_DIRS})
         set(TCPDUMP_LINK_LIBRARIES ${TCPDUMP_LINK_LIBRARIES} ${SMI_LIBRARIES})
         set(USE_LIBSMI ON)
     endif(SMI_FOUND)
@@ -1013,7 +1011,7 @@ if(WITH_CRYPTO)
         #
         # We have libcrypto.
         #
-        include_directories(SYSTEM ${CRYPTO_INCLUDE_DIRS})
+        set(TCPDUMP_CRYPTO_INCLUDE_DIRS ${CRYPTO_INCLUDE_DIRS})
         set(TCPDUMP_LINK_LIBRARIES ${TCPDUMP_LINK_LIBRARIES} ${CRYPTO_LIBRARIES})
         set(HAVE_LIBCRYPTO ON)
     endif(CRYPTO_FOUND)
@@ -1290,10 +1288,10 @@ check_c_source_compiles(
 if(NOT "${EXTRA_CFLAGS}" STREQUAL "")
     # The meaning of EXTRA_CFLAGS is "use the exact specified options, or the
     # build risks failing to fail", not "try every specified option, omit those
-    # that do not work and use the rest".  Thus use add_compile_options(), not
+    # that do not work and use the rest".  Thus use target_compile_options(), not
     # foreach()/check_and_add_compiler_option().
     string(REPLACE " " ";" _extra_cflags_list ${EXTRA_CFLAGS})
-    add_compile_options(${_extra_cflags_list})
+    set(TCPDUMP_EXTRA_COMPILE_OPTIONS ${_extra_cflags_list})
     message(STATUS "Added extra compile options (${EXTRA_CFLAGS})")
 endif()
 
@@ -1568,6 +1566,25 @@ if(NOT "${PCAP_LINK_FLAGS}" STREQUAL "")
     set_target_properties(tcpdump PROPERTIES LINK_FLAGS ${PCAP_LINK_FLAGS})
 endif()
 target_link_libraries(tcpdump netdissect ${TCPDUMP_LINK_LIBRARIES})
+
+target_include_directories(netdissect PRIVATE ${TCPDUMP_LOCAL_INCLUDE_DIRS})
+target_include_directories(tcpdump PRIVATE ${TCPDUMP_LOCAL_INCLUDE_DIRS})
+if(PCAP_INCLUDE_DIRS)
+    target_include_directories(netdissect SYSTEM PRIVATE ${PCAP_INCLUDE_DIRS})
+    target_include_directories(tcpdump SYSTEM PRIVATE ${PCAP_INCLUDE_DIRS})
+endif()
+if(TCPDUMP_SMI_INCLUDE_DIRS)
+    target_include_directories(netdissect SYSTEM PRIVATE ${TCPDUMP_SMI_INCLUDE_DIRS})
+    target_include_directories(tcpdump SYSTEM PRIVATE ${TCPDUMP_SMI_INCLUDE_DIRS})
+endif()
+if(TCPDUMP_CRYPTO_INCLUDE_DIRS)
+    target_include_directories(netdissect SYSTEM PRIVATE ${TCPDUMP_CRYPTO_INCLUDE_DIRS})
+    target_include_directories(tcpdump SYSTEM PRIVATE ${TCPDUMP_CRYPTO_INCLUDE_DIRS})
+endif()
+if(TCPDUMP_EXTRA_COMPILE_OPTIONS)
+    target_compile_options(netdissect PRIVATE ${TCPDUMP_EXTRA_COMPILE_OPTIONS})
+    target_compile_options(tcpdump PRIVATE ${TCPDUMP_EXTRA_COMPILE_OPTIONS})
+endif()
 
 ######################################
 # Write out the config.h file
