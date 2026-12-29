@@ -2896,7 +2896,7 @@ bgp_update_print(netdissect_options *ndo,
     has_withdrawn_routes = withdrawn_routes_len != 0;
     p += 2;
     length -= 2;
-    if (withdrawn_routes_len > 1) {
+    if (has_withdrawn_routes) {
         /*
          * Without keeping state from the original NLRI message,
          * it's not possible to tell if this a v4 or v6 route,
@@ -2935,12 +2935,6 @@ bgp_update_print(netdissect_options *ndo,
                 withdrawn_routes_len -= wpfx;
             }
         }
-    } else {
-        ND_TCHECK_LEN(p, withdrawn_routes_len);
-        if (length < withdrawn_routes_len)
-            goto trunc;
-        p += withdrawn_routes_len;
-        length -= withdrawn_routes_len;
     }
 
     ND_TCHECK_2(p);

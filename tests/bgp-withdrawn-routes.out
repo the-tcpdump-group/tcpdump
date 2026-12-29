@@ -16,9 +16,13 @@
     4  2023-11-14 22:13:23.000000 IP (tos 0xc0, ttl 1, id 4, offset 0, flags [DF], proto TCP (6), length 64)
     192.0.2.1.179 > 192.0.2.2.50000: Flags [P.], cksum 0x188c (correct), seq 81:105, ack 1, win 16384, length 24: BGP
 	Update Message (2), length: 24
+	  Withdrawn routes:
+	    0.0.0.0/0
     5  2023-11-14 22:13:24.000000 IP (tos 0xc0, ttl 1, id 5, offset 0, flags [DF], proto TCP (6), length 86)
     192.0.2.1.179 > 192.0.2.2.50000: Flags [P.], cksum 0x96c2 (correct), seq 105:151, ack 1, win 16384, length 46: BGP
 	Update Message (2), length: 46
+	  Withdrawn routes:
+	    0.0.0.0/0
 	  Origin (1), length: 1, Flags [T]: IGP
 	  AS Path (2), length: 4, Flags [T]: 65001 
 	  Next Hop (3), length: 4, Flags [T]: 192.0.2.1

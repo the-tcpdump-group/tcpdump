@@ -53,4 +53,6 @@
 	    AFI: IPv4 (1), SAFI: labeled VPN Unicast (128)
 	      End-of-Rib Marker (empty NLRI)
 	    0x0000:  0001 80
-	Update Message (2), length: 30 [|bgp]
+	Update Message (2), length: 30
+	  Withdrawn routes:
+	    0.0.0.0/0 [|bgp]
