@@ -512,6 +512,8 @@ tests/bgp-shutdown-msg-variations.out
 tests/bgp-shutdown-msg-variations.pcap
 tests/bgp-ub.out
 tests/bgp-ub.pcap
+tests/bgp-withdrawn-routes.out
+tests/bgp-withdrawn-routes.pcap
 tests/bgp_infloop-v.out
 tests/bgp_mp_reach_nlri-oobr.out
 tests/bgp_mp_reach_nlri-oobr.pcap

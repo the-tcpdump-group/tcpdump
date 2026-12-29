@@ -2874,6 +2874,7 @@ bgp_update_print(netdissect_options *ndo,
 {
     const u_char *p;
     u_int withdrawn_routes_len;
+    int has_withdrawn_routes;
     char buf[512];
     int wpfx;
     u_int len;
@@ -2892,6 +2893,7 @@ bgp_update_print(netdissect_options *ndo,
     if (length < 2)
         goto trunc;
     withdrawn_routes_len = GET_BE_U_2(p);
+    has_withdrawn_routes = withdrawn_routes_len != 0;
     p += 2;
     length -= 2;
     if (withdrawn_routes_len > 1) {
@@ -2948,7 +2950,7 @@ bgp_update_print(netdissect_options *ndo,
     p += 2;
     length -= 2;
 
-    if (withdrawn_routes_len == 0 && len == 0 && length == 0) {
+    if (!has_withdrawn_routes && len == 0 && length == 0) {
         /* No withdrawn routes, no path attributes, no NLRI */
         ND_PRINT("\n\t  End-of-Rib Marker (empty NLRI)");
         return;
