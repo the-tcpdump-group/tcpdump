@@ -66,6 +66,7 @@ bgp-orf			bgp-orf.pcapng		bgp-orf.out		-v
 bgp-bgpsec	bgp-bgpsec.pcap		bgp-bgpsec.out		-v
 bgp-ovs	bgp-ovs.pcapng		bgp-ovs.out		-v
 bgp-role	bgp-role.pcapng		bgp-role.out		-v
+bgp-withdrawn-routes	bgp-withdrawn-routes.pcap	bgp-withdrawn-routes.out	-v
 bgp_notification_rr_msg_error bgp_notification_rr_msg_error.pcap bgp_notification_rr_msg_error.out -v
 bgpsec_invalid_signature_block_length bgpsec_invalid_signature_block_length.pcap bgpsec_invalid_signature_block_length.out -v
 

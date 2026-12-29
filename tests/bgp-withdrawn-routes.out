@@ -1,0 +1,30 @@
+    1  2023-11-14 22:13:20.000000 IP (tos 0xc0, ttl 1, id 1, offset 0, flags [DF], proto TCP (6), length 63)
+    192.0.2.1.179 > 192.0.2.2.50000: Flags [P.], cksum 0x19df (correct), seq 1000:1023, ack 2000, win 16384, length 23: BGP
+	Update Message (2), length: 23
+	  End-of-Rib Marker (empty NLRI)
+    2  2023-11-14 22:13:21.000000 IP (tos 0xc0, ttl 1, id 2, offset 0, flags [DF], proto TCP (6), length 67)
+    192.0.2.1.179 > 192.0.2.2.50000: Flags [P.], cksum 0xeb73 (correct), seq 23:50, ack 1, win 16384, length 27: BGP
+	Update Message (2), length: 27
+	  Withdrawn routes:
+	    198.51.100.0/24
+    3  2023-11-14 22:13:22.000000 IP (tos 0xc0, ttl 1, id 3, offset 0, flags [DF], proto TCP (6), length 71)
+    192.0.2.1.179 > 192.0.2.2.50000: Flags [P.], cksum 0xab37 (correct), seq 50:81, ack 1, win 16384, length 31: BGP
+	Update Message (2), length: 31
+	  Withdrawn routes:
+	    198.51.100.0/24
+	    203.0.113.0/24
+    4  2023-11-14 22:13:23.000000 IP (tos 0xc0, ttl 1, id 4, offset 0, flags [DF], proto TCP (6), length 64)
+    192.0.2.1.179 > 192.0.2.2.50000: Flags [P.], cksum 0x188c (correct), seq 81:105, ack 1, win 16384, length 24: BGP
+	Update Message (2), length: 24
+	  Withdrawn routes:
+	    0.0.0.0/0
+    5  2023-11-14 22:13:24.000000 IP (tos 0xc0, ttl 1, id 5, offset 0, flags [DF], proto TCP (6), length 86)
+    192.0.2.1.179 > 192.0.2.2.50000: Flags [P.], cksum 0x96c2 (correct), seq 105:151, ack 1, win 16384, length 46: BGP
+	Update Message (2), length: 46
+	  Withdrawn routes:
+	    0.0.0.0/0
+	  Origin (1), length: 1, Flags [T]: IGP
+	  AS Path (2), length: 4, Flags [T]: 65001 
+	  Next Hop (3), length: 4, Flags [T]: 192.0.2.1
+	  Updated routes:
+	    198.51.100.0/24
