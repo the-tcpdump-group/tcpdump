@@ -189,6 +189,7 @@ fqdn_print(netdissect_options *ndo,
 	u_int elt;
 	u_int offset, max_offset;
 	u_int name_chars = 0;
+	u_int pointer_hops = 0;
 
 	if ((l = labellen(ndo, cp)) == (u_int)-1)
 		return(NULL);
@@ -210,6 +211,21 @@ fqdn_print(netdissect_options *ndo,
 				if (!compress) {
 					rp = cp + 1;
 					compress = 1;
+				}
+				/*
+				 * A valid domain name is at most MAXCDNAME
+				 * octets long, so it cannot contain more
+				 * compression pointers than that.  Without
+				 * a bound, a packet can chain thousands of
+				 * pointers that each point two octets
+				 * backwards, and every record that points
+				 * at the head of the chain makes us walk
+				 * the whole chain again, even though the
+				 * printed name is capped at MAXCDNAME.
+				 */
+				if (++pointer_hops > MAXCDNAME) {
+					ND_PRINT("<DOMAIN NAME TOO LONG>");
+					return (rp);
 				}
 				if (!ND_TTEST_1(cp))
 					return(NULL);
